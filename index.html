@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santiago Malpartida, ingeniería biomédica</title>
+  <meta name="description" content="Proyectos de neurotecnología, dispositivos médicos y bioinformática con modelos 3D y experimentos interactivos.">
+</head>
+<body>
+  <canvas id="escena" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="marca" href="#inicio">Santiago Malpartida</a>
+    <nav aria-label="Proyectos">
+      <a href="#sobre">Yo</a>
+      <a href="#bci">Cerebro y máquina</a>
+      <a href="#td1">Tensiómetro</a>
+      <a href="#gen">Genes</a>
+      <a href="#pid">Control</a>
+      <a href="#pds">Piernas</a>
+      <a href="#nano">Plata</a>
+      <a href="#coach">Músculo</a>
+      <a href="#mas">Más</a>
+    </nav>
+    <button id="pausa" type="button" aria-pressed="false">Pausar movimiento</button>
+  </header>
+
+  <main>
+    <section id="inicio" class="portada" data-forma="cerebro">
+      <h1>SANTIAGO<br><mark>MALPARTIDA</mark></h1>
+      <p class="franja">Estudiante de ingeniería biomédica</p>
+      <p class="hola">Neuroingeniería, física médica e instrumentación biomédica. Estudio en la UPC, en Lima, y busco prácticas e investigación. Baja y toca lo que voy construyendo.</p>
+    </section>
+
+    <section id="sobre" class="galeria tema-inicio centro" data-forma="cerebro">
+      <h2>Sobre mí</h2>
+      <div class="cuento">
+        <div class="texto">
+          <p>Soy estudiante de Ingeniería Biomédica en la UPC, en Lima, de octavo ciclo. Me gustan la neuroingeniería, la física médica y la instrumentación.</p>
+          <p>He trabajado con biosenales, sistemas embebidos, imagen médica y análisis de datos con aprendizaje automático. También apoyé en un hospital la supervisión de equipos biomédicos.</p>
+        </div>
+        <figure class="redonda"><img src="fotos/yo.jpg" alt="Santiago sonriendo, con lentes y saco azul" loading="lazy"></figure>
+      </div>
+      <div class="cuento medio">
+        <div class="texto">
+          <p>Me interesa cómo la física y la ingeniería ayudan a estudiar el cerebro y sus enfermedades. Aquí junté los proyectos que he hecho. Busco prácticas e investigación.</p>
+        </div>
+      </div>
+      <div class="fichas rutas">
+        <a class="ficha f-a" href="#bci"><h3>Neurotecnología</h3><p>Mi pretesis junta EEG con un modelo del ojo de la mosca.</p></a>
+        <a class="ficha f-b" href="#td1"><h3>Dispositivos médicos</h3><p>Un tensiómetro con placa y carcasa propias.</p></a>
+        <a class="ficha f-c" href="#gen"><h3>Medicina de precisión</h3><p>Genes del Alzheimer y su evolución.</p></a>
+        <a class="ficha f-d" href="#pds"><h3>Señales y músculo</h3><p>EMG para comparar la activación de las dos piernas, y otro sistema de EMG que entrega su informe en DICOM.</p></a>
+      </div>
+      <div class="burbujas">
+        <figure style="--d:21rem;--r:1.357"><img src="fotos/credenciales.jpg" alt="Credenciales de tres congresos junto a un cerebro impreso en 3D" loading="lazy"><figcaption>Mis credenciales de 2026</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="senales" class="detalle tema-inicio" data-forma="cerebro">
+      <h2>Leer señales del cerebro</h2>
+      <fieldset class="control">
+        <legend>Elige a qué frecuencia mira la persona</legend>
+        <div class="opciones" id="frecuencias"></div>
+      </fieldset>
+      <canvas class="grafico" id="senal" height="90" role="img" aria-label="Señal occipital simulada a la frecuencia elegida"></canvas>
+      <p class="nota" id="notaSenal" aria-live="polite"></p>
+    </section>
+
+    <section id="bci" class="portada tema-bci" data-forma="ojo">
+      <h2>VE COMO<br>UNA <mark>MOSCA</mark></h2>
+      <p class="franja">Pretesis: silla asistida guiada por el cerebro</p>
+    </section>
+    <section class="detalle tema-bci" data-forma="ojo" data-capitulo="bci">
+      <p>Mi pretesis, hecha con L. M. Ronceros Avalos, junta una interfaz cerebro computadora por potenciales visuales con FlyVis, un modelo del sistema visual de la mosca. El ojo que ves tiene 721 omatidios, los mismos que usa el modelo. Cambia quién ayuda a conducir.</p>
+      <div class="control">
+        <div class="opciones" id="condiciones"></div>
+        <dl class="cifras" aria-live="polite">
+          <div><dt>Llega a la meta</dt><dd id="exito"></dd></div>
+          <div><dt>Choques por intento</dt><dd id="choques"></dd></div>
+        </dl>
+        <p id="lectura"></p>
+      </div>
+      <p class="nota">Todo es simulación, con 60 intentos por condición y sin usuarios reales. No llegó a la meta de 80 % de éxito.</p>
+    </section>
+    <section class="galeria tema-bci" data-forma="ojo" data-capitulo="bci">
+      <div class="cuento">
+        <div class="texto">
+          <p>La persona mira una pantalla con estímulos que parpadean a distintas frecuencias. Un casco de EEG lee la señal de la parte de atrás de la cabeza y un decodificador adivina qué orden eligió.</p>
+          <p>Al mismo tiempo, FlyVis mira lo que ve el agente y estima el riesgo de choque. Un árbitro junta las dos cosas y decide si ejecutar la orden, asistir, esperar o detener.</p>
+        </div>
+        <figure class="figura"><img src="fig/bci-pipeline.jpg" alt="Esquema del sistema, desde el estímulo SSVEP hasta el agente que esquiva el obstáculo" loading="lazy"><figcaption>El sistema completo, de la pantalla al agente</figcaption></figure>
+      </div>
+      <div class="duo">
+        <div class="duo-col"><p class="rotulo">Cómo decide el sistema</p>
+          <div class="pila fig" style="--r:1.4;--w:30rem" aria-label="Cuatro figuras sobre cómo decide el sistema">
+            <figure><img src="fig/bci-politica.jpg" alt="Tabla que cruza confianza del EEG con riesgo visual para decidir ejecutar, asistir, esperar o rechazar" loading="lazy"><figcaption>Cuándo ejecutar, asistir o esperar</figcaption></figure>
+            <figure><img src="fig/bci-sistema.jpg" alt="Persona con casco de EEG frente a dos pantallas y el diagrama del control compartido" loading="lazy"><figcaption>La persona, el EEG y el agente</figcaption></figure>
+            <figure><img src="fig/bci-maquina.jpg" alt="Máquina de estados del árbitro" loading="lazy"><figcaption>La máquina de estados del árbitro</figcaption></figure>
+            <figure><img src="fig/fig_cadena_flyvis.png" alt="Cámara, omatidios y actividad de las células T4 y T5 con contraste alto y bajo" loading="lazy"><figcaption>Lo que ve la cámara y lo que responden las células de movimiento</figcaption></figure>
+          </div></div>
+        <div class="duo-col"><p class="rotulo">Qué tan bien funciona</p>
+          <div class="pila fig" style="--r:1.4;--w:30rem" aria-label="Tres figuras con resultados">
+            <figure><img src="fig/bci-fbcca.jpg" alt="Exactitud y tasa de transferencia del decodificador según la ventana de EEG" loading="lazy"><figcaption>Exactitud según la ventana de EEG</figcaption></figure>
+            <figure><img src="fig/bci-roc.jpg" alt="Curvas ROC de FlyVis y flujo óptico con contraste alto y bajo" loading="lazy"><figcaption>FlyVis y flujo óptico detectando riesgo</figcaption></figure>
+            <figure><img src="fig/bci-trayectorias.jpg" alt="Trayectoria simulada del agente y riesgo estimado en el tiempo" loading="lazy"><figcaption>Una trayectoria simulada y su riesgo</figcaption></figure>
+          </div></div>
+      </div>
+    </section>
+
+    <section id="td1" class="portada tema-td1" data-forma="carcasa">
+      <h2>TENSIÓMETRO<br><mark>TD1</mark></h2>
+      <p class="franja">Diseñado e impreso en equipo</p>
+    </section>
+    <section class="detalle tema-td1" data-forma="carcasa" data-capitulo="td1" data-lado="izq">
+      <p>Placa, carcasa y firmware propios, hechos en equipo en 19 días. La forma que gira es la carcasa real que mandamos a imprimir.</p>
+      <label class="control">Separar la tapa <input type="range" id="abrir" min="0" max="1" step="0.01" value="0"></label>
+      <label class="control">Vista explosiva <input type="range" id="explotar" min="0" max="1" step="0.01" value="0"></label>
+      <p class="nota">De abajo hacia arriba: la bomba en la base, la placa, el convertidor ADS1015, el sensor de presión MPX5050, el ESP32, la pantalla OLED y la tapa. Las piezas son una versión simplificada del ensamble; la carcasa es la real.</p>
+      <div class="control">
+        <label>Desinfla el brazalete <input type="range" id="desinflar" min="40" max="180" step="1" value="140" dir="rtl"></label>
+        <canvas class="grafico" id="oscilo" height="190" role="img" aria-label="Presión del brazalete y envolvente de las oscilaciones"></canvas>
+        <p id="lecturaPresion" aria-live="polite"></p>
+      </div>
+      <p class="nota">La curva es un ejemplo simulado de un 120 sobre 80. Al equipo le falta un poco más de calibración y validarlo en brazo.</p>
+      <p class="equipo">Equipo: J. S. Malpartida Márquez, P. Á. Aguilar Vergaray, Y. R. Ramos Alminagorta y D. J. Silva Chavez.</p>
+    </section>
+    <section class="galeria tema-td1" data-forma="carcasa" data-capitulo="td1">
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Primero lo armamos en protoboard para probar la bomba, el sensor de presión y los amplificadores. Después ruteamos una placa propia en Fusion y la mandamos a fabricar.</p>
+        </div>
+        <figure class="foto"><img src="fotos/td1-proto-mesa.jpg" alt="Tensiómetro en protoboard con bomba de aire, sensor de presión, amplificadores, convertidor ADS1115, microcontrolador y pantalla OLED" loading="lazy"><figcaption>Primero en protoboard</figcaption></figure>
+      </div>
+      <div class="burbujas">
+        <figure style="--d:15rem;--r:.845"><img src="fotos/td1.jpg" alt="El tensiómetro armado y encendido" loading="lazy"><figcaption>El prototipo encendido</figcaption></figure>
+        <figure style="--d:9rem;--r:.562"><img src="fotos/td1-proto-cerca.jpg" alt="Pantalla OLED del prototipo mostrando sistólica, diastólica, pulso y presión media" loading="lazy"><figcaption>Una lectura, por calibrar</figcaption></figure>
+        <figure style="--d:13rem;--r:.75"><img src="fotos/td1-pcb.jpg" alt="Ruteo de la placa proyectado en clase" loading="lazy"><figcaption>Ruteando en Fusion</figcaption></figure>
+        <figure style="--d:11rem;--r:.9"><img src="fotos/td1-cad.jpg" alt="Laptop con el modelo 3D del tensiómetro sobre una banca con luces de Navidad" loading="lazy"><figcaption>El modelo, hasta de noche</figcaption></figure>
+      </div>
+      <div class="cuento medio">
+        <div class="texto">
+          <p>La carcasa también la diseñamos nosotros, pensada para imprimirse. Todavía falta calibrar el equipo y validarlo en brazo.</p>
+        </div>
+        <div class="pila" style="--r:1.5;--w:30rem" aria-label="De la placa a la carcasa">
+          <figure><img src="fotos/td1-pcb-real.jpg" alt="Placa Tensiometro_PCB_v3 armada, con ESP32, convertidor ADS1115, transistores de la bomba y la válvula" loading="lazy"><figcaption>La placa v3, ya armada</figcaption></figure>
+          <figure><img src="fotos/td1-3d-abierta.jpg" alt="Modelo en Fusion de la placa, la bomba, el sensor y la pantalla sobre la base de la carcasa" loading="lazy"><figcaption>El modelo con la bomba y el sensor</figcaption></figure>
+          <figure><img src="fotos/td1-3d-cerrada.jpg" alt="Modelo en Fusion de la carcasa cerrada con pantalla y botones" loading="lazy"><figcaption>La carcasa cerrada</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="gen" class="portada tema-gen" data-forma="adn">
+      <h2>GENES<br>EN UNA<br><mark>MEDUSA</mark></h2>
+      <p class="franja">Bioinformática y Alzheimer</p>
+    </section>
+    <section class="detalle tema-gen" data-forma="adn" data-capitulo="gen">
+      <p>En Fundamentos de Bioinformática buscamos al gen PSEN1, ligado al Alzheimer, en <i>Turritopsis dohrnii</i>, la medusa que puede rejuvenecer. Encontramos dos copias y quisimos saber si son distintas. Todo se hizo en computadora, y la filogenia fue el centro del trabajo.</p>
+      <p class="equipo">Equipo: J. S. Malpartida Márquez, A. L. Chuquicaña Santisteban y E. L. Paredes Mesías.</p>
+    </section>
+    <section class="galeria tema-gen" data-forma="adn" data-capitulo="gen">
+      <div class="cuento">
+        <div class="texto">
+          <p>Con tBLASTn buscamos la PSEN1 humana en el genoma de la medusa. Aparecieron dos regiones parecidas en el mismo fragmento del genoma, separadas por unos 4,7 kb. Las llamamos copia A y copia B.</p>
+        </div>
+        <figure class="figura"><img src="fig/gen-locus.jpg" alt="Dos regiones del genoma de Turritopsis dohrnii similares a PSEN1 humana, copia A y copia B" loading="lazy"><figcaption>Las dos copias en el genoma</figcaption></figure>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Alineamos presenilinas de varias especies y armamos árboles evolutivos para ver dónde caen las dos copias, con vecino más cercano y máxima verosimilitud, y remuestreo para medir qué tan firme es cada rama.</p>
+          <p>Un árbol dice cuánto divergieron las secuencias, no si la función cambió. Esa pregunta quedó abierta y movió el resto del trabajo.</p>
+        </div>
+        <div class="pila fig" style="--r:1.15;--w:28rem" aria-label="Tres árboles evolutivos">
+          <figure><img src="fig/gen-arbol-nj15.jpg" alt="Árbol de vecino más cercano de 15 presenilinas con las dos copias de Turritopsis" loading="lazy"><figcaption>Vecino más cercano, 15 presenilinas</figcaption></figure>
+          <figure><img src="fig/fig2_arbol_NJ_22taxones.png" alt="Árbol evolutivo de presenilinas en 22 especies" loading="lazy"><figcaption>Vecino más cercano, 22 especies</figcaption></figure>
+          <figure><img src="fig/gen-arbol-ml22.jpg" alt="Árbol de máxima verosimilitud de presenilinas en 22 especies" loading="lazy"><figcaption>Máxima verosimilitud, 22 especies</figcaption></figure>
+        </div>
+      </div>
+      <div class="cuento medio">
+        <div class="texto">
+          <p>Al principio fuimos más lejos. Imaginamos un plásmido con canalrodopsina junto a PSEN1, para controlar con luz la célula que la expresara. Era optogenética. Lo presentamos como idea y fue interesante, pero no resultó y no lo seguimos.</p>
+        </div>
+        <figure class="figura"><img src="fig/gen-optogenetica-mapa.jpg" alt="Mapa circular del plásmido con canalrodopsina y PSEN1 copia B" loading="lazy"><figcaption>El plásmido con ChR2 que dejamos</figcaption></figure>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Para el final cambiamos la pregunta: comparar la copia A con la copia B en igualdad de condiciones. Diseñamos dos plásmidos gemelos sobre pcDNA3.1(+), idénticos salvo por el inserto.</p>
+          <p>Así la única variable es qué copia se expresa. Es un diseño in silico: lo que falta es llevarlo a una célula.</p>
+        </div>
+        <div class="pila fig" style="--r:1.3;--w:28rem" aria-label="Del árbol a los plásmidos">
+          <figure><img src="fig/gen-flujo.jpg" alt="Del árbol filogenético a dos construcciones plasmídicas, una por copia" loading="lazy"><figcaption>Del árbol a dos plásmidos gemelos</figcaption></figure>
+          <figure><img src="fig/gen-pcr.jpg" alt="Productos de PCR de la copia A y la copia B con los mismos extremos" loading="lazy"><figcaption>Mismos extremos, distinto largo</figcaption></figure>
+          <figure><img src="fig/gen-clonacion.jpg" alt="Flujo de clonación molecular en cinco etapas" loading="lazy"><figcaption>La clonación en cinco etapas</figcaption></figure>
+          <figure><img src="fig/gen-mapa-copiaA.jpg" alt="Mapa de pcDNA3.1 con la copia A de PSEN1 y sus sitios de restricción" loading="lazy"><figcaption>El plásmido de la copia A</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="micro" class="galeria tema-inicio" data-forma="tornillo" data-capitulo="pid">
+      <h2>Dosificador con PIC</h2>
+      <p>Microcontroladores es el curso donde se aprende a programar en assembler y en C un PIC18F57Q43, y a convertirlo en un equipo digital real. Nuestro proyecto fue un primer dosificador de pastillas para adultos mayores, con teclado, pantalla, sensores y avisos por un ESP32. Era un diseño más básico, hecho para entender el microcontrolador por dentro.</p>
+      <p class="equipo">Equipo: J. S. Malpartida Márquez, C. Espinoza Fuertes, J. A. Reyna Centurión y L. M. Vilcas Pérez.</p>
+      <div class="duo centrado">
+        <div class="duo-col"><div class="pila" style="--r:.85;--w:21rem" aria-label="El dosificador con PIC">
+          <figure><img src="fotos/pid-pic.jpg" alt="Circuito en protoboard con un PIC18F57Q43, un ESP32, teclado, pantalla OLED y sensores" loading="lazy"><figcaption>El circuito, con PIC y ESP32</figcaption></figure>
+          <figure><img src="fotos/pid-mesa.jpg" alt="Protoboard con muchos cables conectada al recipiente dosificador" loading="lazy"><figcaption>Probando en la mesa</figcaption></figure>
+          <figure><img src="fotos/pid-caja.jpg" alt="Prototipo de cartón con teclado numérico y tubo para las pastillas" loading="lazy"><figcaption>El prototipo de cartón</figcaption></figure>
+        </div></div>
+        <div class="duo-col"><div class="burbujas"><figure style="--d:17rem;--r:1.034"><img src="fotos/pid-equipo.jpg" alt="El equipo del dosificador sentado en un sillón de la universidad" loading="lazy"><figcaption>Los cuatro, en la U</figcaption></figure></div></div>
+      </div>
+    </section>
+
+    <section id="pid" class="portada tema-pid" data-forma="tornillo">
+      <h2>CONTROL<br>QUE <mark>SUBE</mark></h2>
+      <p class="franja">Otro dosificador, ahora con PID</p>
+    </section>
+    <section class="detalle tema-pid" data-forma="tornillo" data-capitulo="pid" data-lado="izq">
+      <p>Proyecto en equipo de Ingeniería de Control 1, el curso donde se modelan sistemas físicos y se diseñan compensadores y controladores PID. Un ascensor con control PID sube la plataforma 5 mm. Mueve las ganancias y mira cómo responde. Con el orden puedes complicar el sistema a tercer, cuarto o quinto grado, y la página resuelve la ecuación mientras arrastras.</p>
+      <p class="formula" id="formulaPid"></p>
+      <div class="control">
+        <label>Proporcional <output id="vkp"></output><input type="range" id="kp" min="50" max="1500" step="10" value="500"></label>
+        <label>Integral <output id="vki"></output><input type="range" id="ki" min="0" max="2000" step="10" value="300"></label>
+        <label>Derivativa <output id="vkd"></output><input type="range" id="kd" min="0" max="100" step="1" value="20"></label>
+        <label>Orden del sistema <output id="vorden"></output><input type="range" id="orden" min="2" max="5" step="1" value="2"></label>
+        <label>Retardo de cada etapa extra, en ms <output id="vtau"></output><input type="range" id="tau" min="1" max="30" step="1" value="8"></label>
+        <label>Fricción del motor <output id="vfric"></output><input type="range" id="fric" min="200" max="1000" step="10" value="550"></label>
+        <canvas class="grafico" id="escalon" height="170" role="img" aria-label="Respuesta a un escalón del sistema controlado"></canvas>
+        <p id="lecturaPid" aria-live="polite"></p>
+      </div>
+      <p class="nota">El orden 2 es el modelo del motor, con parámetros supuestos. Los órdenes 3 a 5 son un ejercicio: suman retardos que el modelo real no tiene. El PID todavía no se ha medido en el prototipo.</p>
+      <p class="equipo">Equipo: J. S. Malpartida Márquez, J. E. De La Fuente Rojas, V. M. Hernández Vences, C. E. Coila Aldana y M. S. Cerna Muñoz.</p>
+    </section>
+
+    <section class="galeria tema-pid" data-forma="tornillo" data-capitulo="pid">
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Un motor de corriente continua gira un tornillo sin fin y la plataforma sube o baja guiada por dos palitos. Un Arduino Nano manda la orden y un puente H L298N maneja el motor.</p>
+          <p>El PID está pensado para corregir la posición y que la plataforma llegue al punto pedido sin pasarse.</p>
+        </div>
+        <div class="pila" style="--r:.8;--w:22rem" aria-label="El ascensor del dosificador con PID">
+          <figure><img src="fotos/ctl-tornillo.jpg" alt="Motor con tornillo sin fin y plataforma guiada por dos palitos" loading="lazy"><figcaption>El ascensor: motor, tornillo y plataforma</figcaption></figure>
+          <figure><img src="fotos/ctl-caja.jpg" alt="Caja abierta con motor, tornillo, Arduino Nano, puente H y pantalla" loading="lazy"><figcaption>Todo dentro de la caja</figcaption></figure>
+          <figure><img src="fotos/ctl-armado.jpg" alt="Armando el mecanismo sobre la mesa con un Arduino Nano en la mano" loading="lazy"><figcaption>Armando</figcaption></figure>
+          <figure><img src="fotos/ctl-circuito.jpg" alt="Arduino Nano, puente H, pantalla y motor conectados sobre la mesa" loading="lazy"><figcaption>La electrónica antes de la caja</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="pasi" class="portada tema-bci" data-forma="ojo">
+      <h2>GRANOS<br>QUE SE <mark>CUENTAN</mark></h2>
+      <p class="franja">Visión artificial en MATLAB</p>
+    </section>
+    <section class="detalle tema-bci" data-forma="ojo">
+      <p>En Procesamiento Avanzado de Señales e Imágenes armamos una faja que cuenta y separa frejol canario, alverja y pasas. El celular, sobre una caja de cartón, manda cuadros por Wi-Fi a MATLAB. El programa segmenta por color, sigue cada grano y manda su clase por puerto serie a un Arduino UNO. El Arduino mueve la faja con un L298N y un servo desvía cada grano a su recipiente.</p>
+      <p class="nota">Se comprobó la segmentación de las tres clases, el conteo y la sincronización del servo. La exactitud de 95 % es la meta del protocolo de validación, todavía no un resultado.</p>
+      <p class="equipo">Equipo: J. S. Malpartida Márquez, A. P. Cleonares Pachas y G. A. Paucar León.</p>
+    </section>
+    <section class="galeria tema-bci" data-forma="ojo">
+      <div class="cuento medio">
+        <div class="texto">
+          <p>Con una regla sobre la banda calibramos cuánto mide un píxel: la banda de 70 mm ocupa unos 420 píxeles, o sea 0,167 mm por píxel.</p>
+          <p>Cada grano se reconoce por su color: el tono separa las tres clases aunque cambie un poco la luz, y por eso la faja va dentro de una caja cerrada.</p>
+        </div>
+        <div class="pila" style="--r:1.25;--w:30rem" aria-label="La faja clasificadora">
+          <figure><img src="fotos/pasi-granos.jpg" alt="Frejol canario, alverja y pasas sobre la banda con una regla al costado" loading="lazy"><figcaption>Los tres granos sobre la faja</figcaption></figure>
+          <figure><img src="fotos/pasi-clasificados.jpg" alt="Alverjas, frejoles y pasas separados en tres cajitas" loading="lazy"><figcaption>Cada clase en su recipiente</figcaption></figure>
+          <figure><img src="fotos/pasi-interior.jpg" alt="Faja de MDF con motor amarillo dentro de la caja de cartón" loading="lazy"><figcaption>La faja dentro de la caja</figcaption></figure>
+          <figure><img src="fotos/pasi-arduino.jpg" alt="Arduino UNO y puente H L298N conectados frente a la caja" loading="lazy"><figcaption>Arduino UNO y puente H</figcaption></figure>
+          <figure><img src="fotos/pasi-compuerta.jpg" alt="Compuerta con dos palitos y aletas de papel al final de la banda" loading="lazy"><figcaption>La compuerta que desvía los granos</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="pds" class="portada tema-td1" data-forma="carcasa">
+      <h2>QUÉ PIERNA<br>SE <mark>ACTIVA</mark> MÁS</h2>
+      <p class="franja">EMG bilateral para corredores</p>
+    </section>
+    <section class="detalle tema-td1" data-forma="carcasa">
+      <p>En Procesamiento Digital de Señales armamos un sistema que compara la activación muscular de la pierna izquierda y la derecha de un corredor. Dos sensores EMG y dos acelerómetros en las piernas se leen con un ESP32. Una Raspberry Pi recibe los datos por Wi-Fi, calcula el RMS de cada pierna y un índice de asimetría, y avisa cuando pasa de 12 %.</p>
+      <p class="nota">Es un problema distinto al de EMG con DICOM: aquí el tema es el procesamiento de la señal. Lo que se midió en vivo es la envolvente, a unos 19 Hz de muestreo, que no alcanza para la señal EMG cruda. Las curvas predictivas del informe son simuladas y están rotuladas así.</p>
+      <p class="equipo">Equipo: A. F. Chamorro Bernal, A. P. Cleonares Pachas, J. S. Malpartida Márquez, G. A. Paucar León y L. M. Ronceros Avalos.</p>
+    </section>
+    <section class="galeria tema-td1" data-forma="carcasa">
+      <div class="cuento">
+        <div class="texto">
+          <p>La señal del sensor llega con un nivel continuo alto. Un capacitor deja pasar solo la parte que cambia y un divisor de tensión la centra en 1,65 V, para que el conversor la lea sin cortar los valores negativos.</p>
+          <p>El mismo circuito se repite para cada pierna.</p>
+        </div>
+        <figure><img src="fig/pds-esquema.jpg" alt="Esquema paso a paso desde el sensor EMG hasta el conversor ADS1015" loading="lazy"><figcaption>Del sensor al conversor, paso a paso</figcaption></figure>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Con datos reales vimos que el enlace da unos 19 muestras por segundo. Eso solo permite estudiar la envolvente, así que el espectro de la señal EMG completa queda desactivado en vez de inventarlo.</p>
+        </div>
+        <figure><img src="fig/pds-envolvente.jpg" alt="Espectro de la envolvente medida en vivo, con aviso de que no es EMG cruda" loading="lazy"><figcaption>Espectro de la envolvente medida en vivo</figcaption></figure>
+      </div>
+    </section>
+    <section id="nano" class="portada tema-nano" data-forma="plata">
+      <h2>PLATA Y<br><mark>BACTERIAS</mark></h2>
+      <p class="franja">Laboratorio de biotecnología</p>
+    </section>
+    <section class="detalle tema-nano" data-forma="plata" data-capitulo="nano" data-lado="izq">
+      <p>Usamos lo que secreta <i>Bacillus subtilis</i> para reducir nitrato de plata. Los tubos cambiaron a marrón, más fuerte con más plata.</p>
+      <div class="control"><div class="opciones" id="molar"></div></div>
+    </section>
+    <section class="galeria tema-nano" data-forma="plata" data-capitulo="nano">
+      <div class="cuento">
+        <div class="texto">
+          <p>Hicimos crecer <i>Bacillus subtilis</i> en caldo, recogimos lo que secreta y le agregamos nitrato de plata a 1, 3 y 5 milimolar. Los tubos pasaron de transparentes a marrón rojizo, más oscuros con más plata.</p>
+          <p>Ese cambio de color es la pista de las nanopartículas, pero no basta: hay que verlo en el espectrofotómetro.</p>
+        </div>
+        <figure class="foto"><img src="fotos/nano-tubos-color.jpg" alt="Tubos con 1, 3 y 5 milimolar de nitrato de plata, cada vez más oscuros" loading="lazy"><figcaption>1, 3 y 5 mM: más plata, más color</figcaption></figure>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Fue trabajo de laboratorio de punta a punta: la bacteria en placa, el caldo junto al mechero, la pesada en balanza, el centrifugado y la lectura en el espectrofotómetro.</p>
+        </div>
+        <div class="pila" style="--r:1.2;--w:28rem" aria-label="Fotos del laboratorio">
+          <figure><img src="fotos/nano-placas.jpg" alt="Placas de Petri con colonias de Bacillus subtilis" loading="lazy"><figcaption>La bacteria creciendo en placa</figcaption></figure>
+          <figure><img src="fotos/nano-lab.jpg" alt="El laboratorio de biotecnología con una incubadora y un banco" loading="lazy"><figcaption>El laboratorio</figcaption></figure>
+          <figure><img src="fotos/nano-llama.jpg" alt="Matraz con caldo amarillo junto a la llama de un mechero" loading="lazy"><figcaption>El cultivo junto al mechero</figcaption></figure>
+          <figure><img src="fotos/nano-balanza.jpg" alt="Matraz sobre una balanza analítica" loading="lazy"><figcaption>En la balanza</figcaption></figure>
+          <figure><img src="fotos/nano-tubos.jpg" alt="Tubos de 1, 3 y 5 milimolar después de centrifugar" loading="lazy"><figcaption>Después de centrifugar</figcaption></figure>
+          <figure><img src="fotos/nano-lector.jpg" alt="Pantalla del espectrofotómetro con una lectura de absorbancia" loading="lazy"><figcaption>Leyendo absorbancia</figcaption></figure>
+        </div>
+      </div>
+      <div class="cuento">
+        <div class="texto">
+          <p>En el espectrofotómetro buscábamos un pico entre 420 y 450 nm, la banda del plasmón de las nanopartículas de plata. En nuestras lecturas la absorbancia bajaba desde 350 nm y no subía en esa banda.</p>
+          <p>Es un resultado negativo y lo cuento tal cual: el color cambió, pero el pico que confirmaría las nanopartículas no apareció.</p>
+        </div>
+        <figure class="figura"><img src="fig/nano-uvvis.jpg" alt="Absorbancia contra longitud de onda, sin pico en la banda esperada de 420 a 450 nm" loading="lazy"><figcaption>Sin pico en la banda esperada</figcaption></figure>
+      </div>
+      <div class="cuento medio">
+        <div class="texto">
+          <p>Así planteamos el trabajo: el flujo del cultivo a la medición, el mecanismo por el que la bacteria reduciría la plata con la nitrato reductasa, y la célula que lo secreta.</p>
+        </div>
+        <div class="pila fig" style="--r:1.4;--w:28rem" aria-label="Esquemas del método">
+          <figure><img src="fig/nano-flujo.jpg" alt="Flujo de la biosíntesis de nanopartículas de plata con Bacillus subtilis" loading="lazy"><figcaption>Del cultivo a la medición</figcaption></figure>
+          <figure><img src="fig/nano-mecanismo.jpg" alt="Mecanismo propuesto de reducción de plata por la nitrato reductasa" loading="lazy"><figcaption>El mecanismo que proponemos</figcaption></figure>
+          <figure><img src="fig/nano-celula.jpg" alt="Esquema de una célula de Bacillus subtilis" loading="lazy"><figcaption>La célula y lo que secreta</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="coach" class="portada tema-coach" data-forma="pesa">
+      <h2>CADA<br><mark>SERIE</mark><br>CUENTA</h2>
+      <p class="franja">Coach Engine, mi aplicación</p>
+    </section>
+    <section class="detalle tema-coach" data-forma="pesa" data-capitulo="coach">
+      <p>Coach Engine nació de una necesidad: las aplicaciones de entrenamiento y las de seguimiento nutricional casi nunca se hablan entre sí, y juntar biomecánica con nutrición suele ser complicado. Quise una sola interfaz, simple y amigable, donde las dos convivan sin que el usuario cargue con esa complejidad.</p>
+      <p>Es mi aplicación para registrar entrenamientos de fuerza. Reparte cada serie entre músculos usando estudios publicados y avisa cuando no hay evidencia. De 26 ejercicios, 14 todavía no la tienen.</p>
+      <p>Es una app web instalable, con un compañero de plastilina que reacciona a lo que haces. Corre en FastAPI sobre una máquina de Oracle Cloud, guarda los datos en Google Sheets y también se puede usar por Telegram y WhatsApp.</p>
+      <p class="nota">Es un proyecto personal en desarrollo, sin validación con usuarios. Las capturas muestran mi historial real.</p>
+    </section>
+    <section class="galeria tema-coach" data-forma="pesa" data-capitulo="coach">
+      <div class="cuento">
+        <div class="texto">
+          <p>El compañero es de plastilina y sale de mis datos: si dejo de entrenar se ve desacondicionado, si no registro el sueño le salen ojeras. Puede empeorar, y es a propósito. Refleja lo que hago, no me premia.</p>
+          <p>Su accesorio avisa que hay algo que mirar, pero el número exacto sigue a un toque. Tócalo y cambia de animación.</p>
+        </div>
+        <button class="bicho" type="button" data-bicho aria-label="Tocar al compañero para cambiar su animación"><span class="spr" style="--n:6;--src:url(coach/saludo.webp)"></span><span class="etiqueta">Saluda</span></button>
+      </div>
+      <div class="fichas">
+        <div class="ficha f-a"><h3>Primera versión</h3><p>Un panel oscuro con mucho texto. Servía, pero era un muro de datos.</p></div>
+        <div class="ficha f-b"><h3>Segunda versión</h3><p>Estética de RPG retro, paneles crema y un compañero en pixel art.</p></div>
+        <div class="ficha f-c"><h3>Ahora</h3><p>Un compañero de plastilina animado y dieciséis pantallas.</p></div>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Cada pantalla responde una pregunta: qué toca hoy, cuánto subí, qué se estancó, qué dice la ciencia. Las capturas son de mi historial real.</p>
+          <p>Toca el montón para pasar de una a la siguiente.</p>
+        </div>
+        <div class="pila telefono" style="--r:.462;--w:19rem" aria-label="Pantallas de la app">
+          <figure><img src="fotos/coach-serie.jpg" alt="Pantalla Serie con las exposiciones por movimiento" loading="lazy"><figcaption>Serie: lo que toca hoy</figcaption></figure>
+          <figure><img src="fotos/coach-ejercicio.jpg" alt="Pantalla Ejercicio con rueda de grupos musculares" loading="lazy"><figcaption>Ejercicio: rueda de músculos</figcaption></figure>
+          <figure><img src="fotos/coach-progresion.jpg" alt="Pantalla Progresión con la curva de carga en el tiempo" loading="lazy"><figcaption>Progresión en el tiempo</figcaption></figure>
+          <figure><img src="fotos/coach-estado.jpg" alt="Pantalla Estado con readiness y macros" loading="lazy"><figcaption>Estado y carga objetivo</figcaption></figure>
+          <figure><img src="fotos/coach-hoytoca.jpg" alt="Pantalla Hoy toca con el bloque de fuerza" loading="lazy"><figcaption>Hoy toca</figcaption></figure>
+          <figure><img src="fotos/coach-racha.jpg" alt="Pantalla de semana y racha con constancia" loading="lazy"><figcaption>Semana y racha</figcaption></figure>
+          <figure><img src="fotos/coach-avances.jpg" alt="Pantalla Avances con ejercicios que avanzan o están en meseta" loading="lazy"><figcaption>Qué avanza y qué se estancó</figcaption></figure>
+          <figure><img src="fotos/coach-ciencia.jpg" alt="Pantalla con estudios recientes de PubMed" loading="lazy"><figcaption>Lo último en ciencia</figcaption></figure>
+          <figure><img src="fotos/coach-capturas.jpg" alt="Pantalla Capturas con cámara y galería" loading="lazy"><figcaption>Capturas que clasifica la IA</figcaption></figure>
+        </div>
+      </div>
+      <div class="fichas">
+        <div class="ficha f-d"><h3>Un error silencioso</h3><p>El nombre de un curl en banca contenía la palabra banca y el sistema lo confundía con press de banca. Lo arreglé dando veto al grupo muscular antes de puntuar.</p></div>
+        <div class="ficha f-e"><h3>Datos sin romper</h3><p>Había 87 nombres distintos para unos 44 ejercicios. No reescribí el historial: agregué una columna canónica y dejé la original intacta.</p></div>
+        <div class="ficha f-a"><h3>Antes un hueco que un dato falso</h3><p>Si el sistema no está seguro, deja el espacio vacío y lo avisa.</p></div>
+        <div class="ficha f-b"><h3>En qué se apoya</h3><p>Epley para estimar el máximo, la carga de Banister y Foster para el cardio, y el volumen semanal según ACSM y Schoenfeld.</p></div>
+        <div class="ficha f-c"><h3>Los datos</h3><p>Unas 500 filas reales en 10 pestañas de Google Sheets, en uso diario desde mayo de 2026.</p></div>
+      </div>
+      <div class="cuento medio">
+        <div class="texto"><p>Estas son las dieciséis pantallas juntas, de la serie al plan semanal.</p></div>
+        <figure class="ancha"><img src="fotos/coach-general.jpg" alt="Las dieciséis pantallas de Coach Engine juntas" loading="lazy"><figcaption>Las 16 pantallas de la app</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="mas" class="galeria tema-inicio mas" data-forma="cerebro">
+      <h2>Más sobre mí</h2>
+      <details>
+        <summary>Congresos y charlas</summary>
+        <div class="mural">
+          <figure style="--r:0.750"><img src="fotos/summit.jpg" alt="Santiago en el Cleveland Clinic UTEC Summit 2026" loading="lazy"><figcaption>Cleveland Clinic y UTEC Summit 2026</figcaption></figure>
+          <figure style="--r:0.750"><img src="fotos/charla-robot.jpg" alt="Charla sobre robots para biomecánica ortopédica" loading="lazy"><figcaption>Robots para biomecánica ortopédica</figcaption></figure>
+          <figure style="--r:0.750"><img src="fotos/charla-cerebro.jpg" alt="Charla sobre imágenes de actividad cerebral" loading="lazy"><figcaption>De la luz a la activación neuronal, en el congreso de neurociencias</figcaption></figure>
+          <figure style="--r:0.750"><img src="fotos/cern.jpg" alt="Credencial frente al escenario del encuentro UTEC y CERN" loading="lazy"><figcaption>Encuentro UTEC y CERN 2026</figcaption></figure>
+        </div>
+      </details>
+      <details>
+        <summary>Visita a Test &amp; Control</summary>
+        <p>Visita técnica a su laboratorio de metrología.</p>
+        <div class="pila" style="--r:1.1;--w:26rem" aria-label="Fotos de la visita">
+          <figure><img src="fotos/metrologia.jpg" alt="Selfie junto a un letrero que dice yo amo la metrología" loading="lazy"><figcaption>Yo y la metrología</figcaption></figure>
+          <figure><img src="fotos/testcontrol.jpg" alt="Logo de Test and Control en una pared" loading="lazy"><figcaption>Test &amp; Control</figcaption></figure>
+          <figure><img src="fotos/tunel.jpg" alt="Túnel de viento de laboratorio" loading="lazy"><figcaption>Túnel de viento</figcaption></figure>
+          <figure><img src="fotos/viscosimetro.jpg" alt="Manos colocando un tubo en un viscosímetro capilar" loading="lazy"><figcaption>Viscosímetro capilar</figcaption></figure>
+          <figure><img src="fotos/vacio.jpg" alt="Matraz, bomba de vacío y registrador de ambiente" loading="lazy"><figcaption>Vacío y condiciones ambientales</figcaption></figure>
+        </div>
+      </details>
+      <details>
+        <summary>Antes y aparte de la U</summary>
+        <div class="cuento"><div class="texto">
+          <p>De agosto a diciembre de 2023 fui asistente de supervisión del equipamiento biomédico del proyecto del Hospital San Juan Bautista, del Gobierno Regional de Ayacucho. Revisé contratos y normativa, contrasté lo entregado con el expediente técnico y apoyé la transferencia de los equipos.</p>
+          <p>Fundé Proyecto Paradigma, una agrupación estudiantil reconocida en la PUCP, y fui coautor de Happy Baby, un prototipo para monitorear la ictericia neonatal de forma no invasiva.</p>
+          <p>En instrumentación armamos un sistema portátil de EMG e IMU que transmite por MQTT y entrega su informe en formato DICOM sobre un servidor PACS Orthanc.</p>
+        </div></div>
+      </details>
+      <details>
+        <summary>Cursos y certificados</summary>
+        <ul class="lista">
+          <li>Calibración de equipos biomédicos con Fluke Biomedical, Set y Gad, junio de 2025.</li>
+          <li>Introducción a la ventilación mecánica, M2TEK, septiembre de 2025.</li>
+          <li>Microsoldadura profesional, XStudio Lab, enero de 2026.</li>
+          <li>Tecnovigilancia de dispositivos médicos, Colegio de Ingenieros del Perú, enero de 2026.</li>
+          <li>Biostatistics in Public Health, Johns Hopkins University, febrero de 2025.</li>
+          <li>Bioinformática práctica, Flyteek, agosto de 2025.</li>
+        </ul>
+        <p>Los certificados están en mi <a href="https://www.linkedin.com/in/jsanti3261" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </details>
+      <details>
+        <summary>Papers y pósteres</summary>
+        <p>Tengo dos borradores de artículo, uno sobre la interfaz cerebro computadora con FlyVis y otro sobre PSEN1 en <i>Turritopsis</i>, y pósteres de cinco proyectos: TD1, los dosificadores, las nanopartículas, el BCI y Coach Engine. Siguen en revisión con mis equipos. Los subo a esta carpeta cuando estén terminados.</p>
+      </details>
+      <details>
+        <summary>Lo que viene</summary>
+        <p>Quiero seguir con el BCI hasta la tesis, acercarme a IEEE EMBS y a Neuromatch Academy, y buscar escuelas de verano de interfaces cerebro computadora. También busco prácticas en ingeniería clínica y servicio técnico, y proyectos donde la señal llegue a un paciente.</p>
+      </details>
+      <details>
+        <summary>Fuera de la U</summary>
+        <div class="burbujas"><figure style="--d:16rem;--r:1.333"><img src="fotos/entreno.jpg" alt="Santiago sonriendo en el gimnasio, acostado en un banco" loading="lazy"><figcaption>También entreno</figcaption></figure></div>
+      </details>
+    </section>
+
+    <footer class="tema-coach"><p class="contacto">Escríbeme: <a href="mailto:jorgesantiagomm02@gmail.com">jorgesantiagomm02@gmail.com</a></p><p class="contacto"><a href="mailto:u20241b129@upc.edu.pe">u20241b129@upc.edu.pe</a></p><p class="contacto"><a href="https://www.linkedin.com/in/jsanti3261" target="_blank" rel="noopener">LinkedIn</a></p><p>Cerebro: superficie fsaverage5 de FreeSurfer, distribuida con nilearn. La actividad dibujada es una ilustración, no datos medidos.</p></footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
