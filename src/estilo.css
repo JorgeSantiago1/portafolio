@@ -289,3 +289,16 @@ a.ficha:hover { transform: rotate(0) scale(1.04); }
 .pila.fig figcaption { inset: auto auto calc(100% - .5rem) 1.2rem; max-width: 92%; font-size: .78rem; }
 .burbujas figure { width: calc(var(--d, 14rem) * 1.25); }
 .duo.centrado { align-items: center; } .pila.telefono { --w: 19rem; }
+
+/* celular: una sola columna (12 columnas con separación no caben), cabecera corta y portada sin tapar el nombre */
+@media (max-width: 860px) {
+  .cuento { grid-template-columns: minmax(0, 1fr); }
+  .cuento > *, .cuento.inv > *, .cuento.medio > *, .cuento > .pila, .cuento.inv > .pila, .mas .cuento > .texto, .cuento figure.redonda, .bicho { grid-column: 1; grid-row: auto; min-width: 0; }
+  header { gap: .6rem; font-size: .72rem; }
+  .hola { padding: 1.3rem 1.6rem; font-size: .9rem; }
+  .portada { padding-bottom: 4vh; }
+}
+.contacto a { overflow-wrap: anywhere; }
+@media (max-width: 860px) { #pausa { font-size: .68rem; letter-spacing: .04em; } }
+main, footer { overflow-x: clip; }
+.cuento figure.ancha img, .cuento.medio figure.ancha img { border-radius: 1.2rem; max-height: none; }

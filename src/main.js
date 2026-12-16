@@ -104,6 +104,8 @@ const bicho = document.querySelector('[data-bicho]');
 if (bicho) {
   const poses = [['saludo', 'Saluda'], ['mancuerna', 'Levanta pesas'], ['celebra', 'Celebra'], ['cinta', 'Corre en cinta'], ['noche', 'Se duerme'], ['aburrido', 'Se aburre']];
   let k = 0;
+  const pose = (n) => `url(${new URL(`coach/${n}.webp`, document.baseURI).href})`;
   const spr = bicho.querySelector('.spr'), et = bicho.querySelector('.etiqueta');
-  bicho.addEventListener('click', () => { k = (k + 1) % poses.length; spr.style.setProperty('--src', `url(${import.meta.env.BASE_URL}coach/${poses[k][0]}.webp)`); et.textContent = poses[k][1]; });
+  spr.style.setProperty('--src', pose(poses[0][0]));
+  bicho.addEventListener('click', () => { k = (k + 1) % poses.length; spr.style.setProperty('--src', pose(poses[k][0])); et.textContent = poses[k][1]; });
 }

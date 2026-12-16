@@ -138,7 +138,7 @@ export async function crearEscena(canvas, quieto) {
   });
 
   function ponerOffset() {
-    camara.setViewOffset(ancho, alto, esMovil ? 0 : -ancho * 0.22 * lado, esMovil ? alto * 0.2 : 0, ancho, alto);
+    camara.setViewOffset(ancho, alto, esMovil ? 0 : -ancho * 0.22 * lado, esMovil ? alto * 0.25 : 0, ancho, alto);
     camara.updateProjectionMatrix();
   }
 
@@ -149,7 +149,7 @@ export async function crearEscena(canvas, quieto) {
     const movil = w <= 860;
     // desplaza el centro de la imagen: a la derecha en escritorio, arriba en móvil
     ancho = w; alto = h; esMovil = movil;
-    camara.position.z = movil ? Math.max(6.5, 4.2 / camara.aspect) : Math.max(5.6, 8.4 / camara.aspect);
+    camara.position.z = movil ? Math.max(6.5, 5 / camara.aspect) : Math.max(5.6, 8.4 / camara.aspect);
     ponerOffset();
     matPuntos.uniforms.uTam.value = renderer.getPixelRatio() * h / 800;
   }
