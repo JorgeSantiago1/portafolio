@@ -302,3 +302,11 @@ a.ficha:hover { transform: rotate(0) scale(1.04); }
 @media (max-width: 860px) { #pausa { font-size: .68rem; letter-spacing: .04em; } }
 main, footer { overflow-x: clip; }
 .cuento figure.ancha img, .cuento.medio figure.ancha img { border-radius: 1.2rem; max-height: none; }
+
+
+/* figuras tecnicas en rejilla: se ven enteras, sin recorte ni mascara */
+.figuras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.6rem 1.8rem; margin-block: 1.6rem 2.4rem; align-items: start; }
+.figuras figure { margin: 0; }
+.figuras img { width: 100%; height: auto; max-height: 56vh; object-fit: contain; display: block; background: #fff; padding: 1rem; border-radius: 1.4rem; box-shadow: .4rem .5rem 0 rgba(0, 0, 0, .28); }
+.figuras figcaption { position: static; transform: rotate(-1.5deg); display: inline-block; margin-top: .7rem; max-width: 100%; }
+@media (max-width: 860px) { .figuras img { padding: .6rem; } }

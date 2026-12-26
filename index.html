@@ -37,14 +37,14 @@
       <h2>Sobre mí</h2>
       <div class="cuento">
         <div class="texto">
-          <p>Soy estudiante de Ingeniería Biomédica en la UPC, en Lima, de octavo ciclo. Me gustan la neuroingeniería, la física médica y la instrumentación.</p>
-          <p>He trabajado con biosenales, sistemas embebidos, imagen médica y análisis de datos con aprendizaje automático. También apoyé en un hospital la supervisión de equipos biomédicos.</p>
+          <p>Soy estudiante de Ingeniería Biomédica en la UPC, en Lima. Acabo de terminar el octavo ciclo, llevo 166 de 200 créditos y entro al noveno en 2027. Me interesan la neuroingeniería, la física médica y la instrumentación biomédica.</p>
+          <p>Mi formación se concentra en la adquisición y el procesamiento de biosenales, los sistemas embebidos, la imagen médica y el análisis de datos con aprendizaje automático. Tengo experiencia en hospital apoyando la supervisión de equipos biomédicos: revisión técnica y normativa, y coordinación con proveedores.</p>
         </div>
         <figure class="redonda"><img src="fotos/yo.jpg" alt="Santiago sonriendo, con lentes y saco azul" loading="lazy"></figure>
       </div>
       <div class="cuento medio">
         <div class="texto">
-          <p>Me interesa cómo la física y la ingeniería ayudan a estudiar el cerebro y sus enfermedades. Aquí junté los proyectos que he hecho. Busco prácticas e investigación.</p>
+          <p>Me mueve el estudio del cerebro y de las enfermedades neurodegenerativas, y cómo la física y la ingeniería aportan a su diagnóstico y tratamiento, desde las interfaces cerebro computadora hasta la imagen médica y la radiocirugía. Busco prácticas preprofesionales e investigación y, a mediano plazo, estudios de posgrado fuera del país. Aquí están los proyectos que he hecho.</p>
         </div>
       </div>
       <div class="fichas rutas">
@@ -117,7 +117,7 @@
       <p>Placa, carcasa y firmware propios, hechos en equipo en 19 días. La forma que gira es la carcasa real que mandamos a imprimir.</p>
       <label class="control">Separar la tapa <input type="range" id="abrir" min="0" max="1" step="0.01" value="0"></label>
       <label class="control">Vista explosiva <input type="range" id="explotar" min="0" max="1" step="0.01" value="0"></label>
-      <p class="nota">De abajo hacia arriba: la bomba en la base, la placa, el convertidor ADS1015, el sensor de presión MPX5050, el ESP32, la pantalla OLED y la tapa. Las piezas son una versión simplificada del ensamble; la carcasa es la real.</p>
+      <p class="nota">De abajo hacia arriba: la bomba en la base, la placa, el convertidor ADS1115, el sensor de presión MPX5050, el ESP32, la pantalla OLED y la tapa. Las piezas son una versión simplificada del ensamble; la carcasa es la real.</p>
       <div class="control">
         <label>Desinfla el brazalete <input type="range" id="desinflar" min="40" max="180" step="1" value="140" dir="rtl"></label>
         <canvas class="grafico" id="oscilo" height="190" role="img" aria-label="Presión del brazalete y envolvente de las oscilaciones"></canvas>
@@ -156,47 +156,87 @@
       <p class="franja">Bioinformática y Alzheimer</p>
     </section>
     <section class="detalle tema-gen" data-forma="adn" data-capitulo="gen">
-      <p>En Fundamentos de Bioinformática buscamos al gen PSEN1, ligado al Alzheimer, en <i>Turritopsis dohrnii</i>, la medusa que puede rejuvenecer. Encontramos dos copias y quisimos saber si son distintas. Todo se hizo en computadora, y la filogenia fue el centro del trabajo.</p>
+      <p>En Fundamentos de Bioinformática buscamos al gen PSEN1, ligado al Alzheimer, en <i>Turritopsis dohrnii</i>, la medusa que puede rejuvenecer. Encontramos dos copias del gen y seguimos a las dos hasta el final. Todo se hizo en computadora, y la filogenia fue el centro del trabajo.</p>
       <p class="equipo">Equipo: J. S. Malpartida Márquez, A. L. Chuquicaña Santisteban y E. L. Paredes Mesías.</p>
     </section>
     <section class="galeria tema-gen" data-forma="adn" data-capitulo="gen">
       <div class="cuento">
         <div class="texto">
-          <p>Con tBLASTn buscamos la PSEN1 humana en el genoma de la medusa. Aparecieron dos regiones parecidas en el mismo fragmento del genoma, separadas por unos 4,7 kb. Las llamamos copia A y copia B.</p>
+          <p>La medusa revierte su ciclo de vida: vuelve a ser pólipo y reorganiza sus tejidos. Su especie hermana, <i>Turritopsis rubra</i>, no lo hace después de reproducirse, y se reportó que tiene una sola copia de PSEN1.</p>
+          <p>Nuestra pregunta fue si las dos copias de la medusa inmortal se parecen entre sí o si una se fue por otro camino.</p>
         </div>
-        <figure class="figura"><img src="fig/gen-locus.jpg" alt="Dos regiones del genoma de Turritopsis dohrnii similares a PSEN1 humana, copia A y copia B" loading="lazy"><figcaption>Las dos copias en el genoma</figcaption></figure>
+        <figure class="figura ancha"><img src="fig/gen-locus.jpg" alt="Dos regiones del genoma de Turritopsis dohrnii similares a PSEN1 humana, copia A y copia B" loading="lazy"><figcaption>Las dos copias en el genoma</figcaption></figure>
       </div>
       <div class="cuento inv">
         <div class="texto">
-          <p>Alineamos presenilinas de varias especies y armamos árboles evolutivos para ver dónde caen las dos copias, con vecino más cercano y máxima verosimilitud, y remuestreo para medir qué tan firme es cada rama.</p>
-          <p>Un árbol dice cuánto divergieron las secuencias, no si la función cambió. Esa pregunta quedó abierta y movió el resto del trabajo.</p>
+          <p>No hay presenilinas anotadas del género <i>Turritopsis</i> en las bases de datos, así que usamos la PSEN1 humana como sonda y buscamos con tBLASTn directamente en el genoma. Aparecieron dos regiones parecidas en el mismo fragmento, separadas por unos 4,7 kb. Las llamamos copia A y copia B.</p>
+          <p>Con la proteína predicha hicimos después un BLASTp: 44 presenilinas de otros cnidarios, con identidades de 55 a 86 %.</p>
         </div>
-        <div class="pila fig" style="--r:1.15;--w:28rem" aria-label="Tres árboles evolutivos">
-          <figure><img src="fig/gen-arbol-nj15.jpg" alt="Árbol de vecino más cercano de 15 presenilinas con las dos copias de Turritopsis" loading="lazy"><figcaption>Vecino más cercano, 15 presenilinas</figcaption></figure>
-          <figure><img src="fig/fig2_arbol_NJ_22taxones.png" alt="Árbol evolutivo de presenilinas en 22 especies" loading="lazy"><figcaption>Vecino más cercano, 22 especies</figcaption></figure>
-          <figure><img src="fig/gen-arbol-ml22.jpg" alt="Árbol de máxima verosimilitud de presenilinas en 22 especies" loading="lazy"><figcaption>Máxima verosimilitud, 22 especies</figcaption></figure>
+        <figure class="ancha"><img src="fig/gen-blast.jpg" alt="Resultados del BLASTp con 44 presenilinas de cnidarios y sus valores de identidad" loading="lazy"><figcaption>Los 44 parientes que devolvió la búsqueda</figcaption></figure>
+      </div>
+      <div class="cuento">
+        <div class="texto">
+          <p>Alineamos las presenilinas con MUSCLE y armamos los árboles en MEGA12. Cada columna del alineamiento es una posición de la proteína, y los colores dejan ver a simple vista qué partes se conservan en todas las especies y cuáles cambian.</p>
         </div>
+        <figure class="ancha"><img src="fig/gen-alineamiento.jpg" alt="Alineamiento de presenilinas de cnidarios coloreado por aminoácido en MEGA12" loading="lazy"><figcaption>El alineamiento de 22 presenilinas</figcaption></figure>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Los árboles ponen a <i>T. dohrnii</i> junto a <i>T. rubra</i> con un apoyo alto, dentro de los hidrozoos. Los hicimos por vecino más cercano y por máxima verosimilitud, y con remuestreo para medir qué tan firme es cada rama.</p>
+          <p>Un árbol dice cuánto divergieron las secuencias, no si la función cambió. Esa distinción marcó todo el resto del trabajo.</p>
+        </div>
+        <figure class="figura ancha"><img src="fig/gen-arbol-nj22.jpg" alt="Árbol de vecino más cercano de 22 cnidarios con Turritopsis dohrnii junto a Turritopsis rubra" loading="lazy"><figcaption>Las dos Turritopsis, juntas y con apoyo de 95</figcaption></figure>
+      </div>
+      <div class="figuras">
+        <figure class="figura ancha"><img src="fig/gen-arbol-ml22.jpg" alt="Árbol de máxima verosimilitud de presenilinas en 22 especies" loading="lazy"><figcaption>Máxima verosimilitud, 22 especies</figcaption></figure>
+        <figure class="figura ancha alta"><img src="fig/gen-arbol-nj15.jpg" alt="Árbol de vecino más cercano de 15 presenilinas con las dos copias de Turritopsis" loading="lazy"><figcaption>El árbol con las dos copias dentro</figcaption></figure>
+        <figure class="figura ancha"><img src="fig/gen-puente.jpg" alt="De la divergencia entre copias a la elección del casete y la expresión" loading="lazy"><figcaption>De la divergencia al experimento</figcaption></figure>
       </div>
       <div class="cuento medio">
         <div class="texto">
-          <p>Al principio fuimos más lejos. Imaginamos un plásmido con canalrodopsina junto a PSEN1, para controlar con luz la célula que la expresara. Era optogenética. Lo presentamos como idea y fue interesante, pero no resultó y no lo seguimos.</p>
+          <p>Sobre el dominio catalítico, la copia B conserva 89 % de identidad con la presenilina de <i>T. rubra</i> y 61 % con la humana. La copia A baja a 51 % y 45 %, y además está incompleta. Las dos conservan los dos aspartatos que hacen de la presenilina una proteasa.</p>
+          <p>Eso es lo que llegamos a demostrar: que las dos copias existen y cuánto se separaron. Que esa diferencia explique cómo la medusa recupera su sistema nervioso al volver a ser pólipo es otra pregunta, y esa no la respondimos.</p>
         </div>
-        <figure class="figura"><img src="fig/gen-optogenetica-mapa.jpg" alt="Mapa circular del plásmido con canalrodopsina y PSEN1 copia B" loading="lazy"><figcaption>El plásmido con ChR2 que dejamos</figcaption></figure>
+      </div>
+      <div class="cuento">
+        <div class="texto">
+          <p>Para saber si la divergencia significa algo hay que expresar las dos copias y compararlas. Así que diseñamos dos plásmidos gemelos sobre pcDNA3.1(+), idénticos salvo por el inserto: uno lleva la copia A y el otro la copia B.</p>
+          <p>Así la única variable es qué copia se expresa. No diseñamos un vector nuevo: partimos de uno comercial, con su promotor CMV y sus genes de selección.</p>
+        </div>
+        <figure class="figura ancha"><img src="fig/gen-vector.jpg" alt="Mapa del vector pcDNA3.1 con sus sitios de restricción únicos" loading="lazy"><figcaption>El vector de partida, con NheI y NotI en el sitio de clonado</figcaption></figure>
       </div>
       <div class="cuento inv">
         <div class="texto">
-          <p>Para el final cambiamos la pregunta: comparar la copia A con la copia B en igualdad de condiciones. Diseñamos dos plásmidos gemelos sobre pcDNA3.1(+), idénticos salvo por el inserto.</p>
-          <p>Así la única variable es qué copia se expresa. Es un diseño in silico: lo que falta es llevarlo a una célula.</p>
+          <p>El gen no trae sitios de restricción en sus extremos, así que los iniciadores los añaden durante la amplificación. Una pareja por copia, las dos sobre la misma región: el dominio catalítico conservado.</p>
+          <p>Los productos miden 869 y 887 pb, y los dos llevan los mismos extremos.</p>
         </div>
-        <div class="pila fig" style="--r:1.3;--w:28rem" aria-label="Del árbol a los plásmidos">
+        <figure class="ancha"><img src="fig/gen-iniciadores.jpg" alt="Tabla de iniciadores con su secuencia, largo y temperatura de fusión" loading="lazy"><figcaption>Los cuatro iniciadores y sus temperaturas</figcaption></figure>
+      </div>
+      <div class="figuras">
+        <figure class="figura ancha"><img src="fig/gen-pcr.jpg" alt="Productos de PCR de la copia A y la copia B con los mismos extremos" loading="lazy"><figcaption>Mismos extremos, distinto largo</figcaption></figure>
+        <figure class="figura ancha"><img src="fig/gen-clonacion.jpg" alt="Flujo de clonación molecular en cinco etapas" loading="lazy"><figcaption>La clonación en cinco etapas</figcaption></figure>
+        <figure class="figura ancha"><img src="fig/gen-mapa-copiaA.jpg" alt="Mapa de pcDNA3.1 con la copia A de PSEN1 y sus sitios de restricción" loading="lazy"><figcaption>El plásmido de la copia A</figcaption></figure>
+        <figure class="figura ancha alta"><img src="fig/gen-gel.jpg" alt="Gel de agarosa simulado con los patrones de bandas de cada digestión" loading="lazy"><figcaption>El gel simulado: cada digestión da las bandas previstas</figcaption></figure>
+      </div>
+      <div class="cuento inv">
+        <div class="texto">
+          <p>Hay que decir también lo que este diseño no prueba. El dominio aislado no lleva el extremo que ancla la proteína a la membrana, así que no se ensambla con nicastrina, APH-1 y PEN-2, las otras tres piezas de la gamma secretasa.</p>
+          <p>Sirve para comparar las dos copias en igualdad de condiciones, no para medir actividad de la enzima.</p>
+        </div>
+        <figure class="figura ancha"><img src="fig/gen-rompecabezas.jpg" alt="El dominio catalítico aislado no encaja con nicastrina, APH-1 y PEN-2" loading="lazy"><figcaption>La pieza sola no arma el complejo</figcaption></figure>
+      </div>
+      <div class="cuento medio">
+        <div class="texto">
+          <p>En un avance llegamos a imaginar algo más: un plásmido con canalrodopsina junto a PSEN1, para encender con luz azul la célula que la expresara. Era optogenética, y nos gustó la idea.</p>
+          <p>Al final no la seguimos. Volvimos a la pregunta de verdad, que era comparar una copia con la otra.</p>
+        </div>
+        <div class="pila fig" style="--r:1.15;--w:26rem" aria-label="El diseño con canalrodopsina que quedó fuera">
+          <figure><img src="fig/gen-optogenetica-mapa.jpg" alt="Mapa circular del plásmido con canalrodopsina y PSEN1 copia B" loading="lazy"><figcaption>El plásmido con canalrodopsina</figcaption></figure>
+          <figure><img src="fig/gen-optogenetica-casete.jpg" alt="Casete con canalrodopsina, P2A y PSEN1 copia B" loading="lazy"><figcaption>Dos proteínas de un solo mensajero</figcaption></figure>
           <figure><img src="fig/gen-flujo.jpg" alt="Del árbol filogenético a dos construcciones plasmídicas, una por copia" loading="lazy"><figcaption>Del árbol a dos plásmidos gemelos</figcaption></figure>
-          <figure><img src="fig/gen-pcr.jpg" alt="Productos de PCR de la copia A y la copia B con los mismos extremos" loading="lazy"><figcaption>Mismos extremos, distinto largo</figcaption></figure>
-          <figure><img src="fig/gen-clonacion.jpg" alt="Flujo de clonación molecular en cinco etapas" loading="lazy"><figcaption>La clonación en cinco etapas</figcaption></figure>
-          <figure><img src="fig/gen-mapa-copiaA.jpg" alt="Mapa de pcDNA3.1 con la copia A de PSEN1 y sus sitios de restricción" loading="lazy"><figcaption>El plásmido de la copia A</figcaption></figure>
         </div>
       </div>
     </section>
-
     <section id="micro" class="galeria tema-inicio" data-forma="tornillo" data-capitulo="pid">
       <h2>Dosificador con PIC</h2>
       <p>Microcontroladores es el curso donde se aprende a programar en assembler y en C un PIC18F57Q43, y a convertirlo en un equipo digital real. Nuestro proyecto fue un primer dosificador de pastillas para adultos mayores, con teclado, pantalla, sensores y avisos por un ESP32. Era un diseño más básico, hecho para entender el microcontrolador por dentro.</p>
@@ -287,7 +327,7 @@
           <p>La señal del sensor llega con un nivel continuo alto. Un capacitor deja pasar solo la parte que cambia y un divisor de tensión la centra en 1,65 V, para que el conversor la lea sin cortar los valores negativos.</p>
           <p>El mismo circuito se repite para cada pierna.</p>
         </div>
-        <figure><img src="fig/pds-esquema.jpg" alt="Esquema paso a paso desde el sensor EMG hasta el conversor ADS1015" loading="lazy"><figcaption>Del sensor al conversor, paso a paso</figcaption></figure>
+        <figure><img src="fig/pds-esquema.jpg" alt="Esquema paso a paso desde el sensor EMG hasta el conversor analógico digital" loading="lazy"><figcaption>Del sensor al conversor, paso a paso</figcaption></figure>
       </div>
       <div class="cuento inv">
         <div class="texto">
