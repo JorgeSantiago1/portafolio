@@ -19,6 +19,7 @@
       <a href="#gen">Genes</a>
       <a href="#pid">Control</a>
       <a href="#pds">Piernas</a>
+      <a href="#pacs">Al PACS</a>
       <a href="#nano">Plata</a>
       <a href="#coach">Músculo</a>
       <a href="#mas">Más</a>
@@ -336,6 +337,38 @@
         <figure><img src="fig/pds-envolvente.jpg" alt="Espectro de la envolvente medida en vivo, con aviso de que no es EMG cruda" loading="lazy"><figcaption>Espectro de la envolvente medida en vivo</figcaption></figure>
       </div>
     </section>
+    <section id="pacs" class="portada tema-bci" data-forma="pesa">
+      <h2>DEL MÚSCULO<br>AL <mark>PACS</mark></h2>
+      <p class="franja">EMG que termina en el archivo del hospital</p>
+    </section>
+    <section class="detalle tema-bci" data-forma="pesa">
+      <p>Casi todos los proyectos de señales terminan en un tablero bonito que nadie vuelve a abrir. El dato se queda en la laptop, en un formato que solo entiende quien lo programó. En el hospital eso no sirve: si el médico no puede ver la señal junto al resto del estudio del paciente, la señal no existe.</p>
+      <p>En Instrumentación Biomédica llevamos una sesión de electromiografía hasta el final de esa cadena. Dos sensores leen el bíceps y el tríceps, un ESP32 publica por MQTT, Node-RED filtra, calcula el RMS de cada músculo y el índice de coactivación entre los dos, y avisa cuando hay fatiga o co-contracción. Al cerrar la sesión, el resumen se convierte en un estudio DICOM, viaja por C-STORE a un PACS Orthanc y se abre en RadiAnt, el mismo visor donde un radiólogo mira una resonancia.</p>
+      <p>El par bíceps y tríceps no es un capricho: en la rehabilitación después de un accidente cerebrovascular interesa justamente cuánto se contraen a la vez los músculos que deberían turnarse. Esa coactivación se sigue sesión a sesión, y para seguirla hace falta que cada sesión quede archivada donde se archivan las demás.</p>
+      <p class="nota">Es un problema distinto al de las piernas: allá el tema era procesar la señal, aquí es hacerla interoperable. Lo que se muestra abajo sale de una sesión de prueba del equipo, con el sujeto anonimizado. Ningún dato de paciente real se publica aquí.</p>
+      <p class="equipo">Equipo: D. Lira Carbonel, Mendoza Collantes, J. S. Malpartida Márquez, Mollo Flores y Vera Huamán. Curso dictado por el Mg. Ing. Renato Tello Benel.</p>
+    </section>
+    <section class="galeria tema-bci" data-forma="pesa">
+      <div class="cuento">
+        <div class="texto">
+          <p>La cadena entera, de izquierda a derecha: los dos canales de EMG entran por un conversor analógico digital al ESP32, que publica por Wi-Fi. Todo lo demás corre en software sobre una laptop, sin hardware nuevo.</p>
+          <p>Elegimos esta ruta porque es la única que deja interceptar los datos a mitad de camino y derivarlos a un estándar clínico.</p>
+        </div>
+        <figure class="ancha"><img src="fig/emg-arquitectura.jpg" alt="Diagrama de bloques: dos sensores EMG y un conversor hacia el ESP32, y de ahí por MQTT al broker, Node-RED, el PACS Orthanc y el visor RadiAnt" loading="lazy"><figcaption>Del electrodo al visor clínico</figcaption></figure>
+      </div>
+      <div class="figuras">
+        <figure><img src="fig/emg-dashboard.jpg" alt="Tablero de Node-RED con las trazas del bíceps y el tríceps, los valores de RMS, la coactivación y un aviso de fatiga" loading="lazy"><figcaption>El tablero en vivo, con la alerta de fatiga</figcaption></figure>
+        <figure><img src="fig/emg-flujo.jpg" alt="Resumen del dispositivo portátil y del recorrido completo desde el paciente hasta el visor RadiAnt" loading="lazy"><figcaption>Seis pasos, del paciente al archivo</figcaption></figure>
+      </div>
+      <div class="texto">
+        <p>Este es el informe que se archiva. Arriba, la activación de cada músculo. En medio, el índice de coactivación, con la línea de aviso al 50 %. Abajo, el ángulo del codo que mide la unidad inercial, para saber qué estaba haciendo el brazo en cada momento.</p>
+        <p>El nombre y el número que llevaba el informe original se reemplazaron antes de publicarlo.</p>
+      </div>
+      <div class="figuras">
+        <figure><img src="fig/emg-informe.png" alt="Informe de sesión con tres gráficas: RMS de bíceps y tríceps, índice de coactivación y ángulo del codo" loading="lazy"><figcaption>El estudio DICOM que llega al PACS</figcaption></figure>
+      </div>
+    </section>
+
     <section id="nano" class="portada tema-nano" data-forma="plata">
       <h2>PLATA Y<br><mark>BACTERIAS</mark></h2>
       <p class="franja">Laboratorio de biotecnología</p>
@@ -464,7 +497,6 @@
         <div class="cuento"><div class="texto">
           <p>De agosto a diciembre de 2023 fui asistente de supervisión del equipamiento biomédico del proyecto del Hospital San Juan Bautista, del Gobierno Regional de Ayacucho. Revisé contratos y normativa, contrasté lo entregado con el expediente técnico y apoyé la transferencia de los equipos.</p>
           <p>Fundé Proyecto Paradigma, una agrupación estudiantil reconocida en la PUCP, y fui coautor de Happy Baby, un prototipo para monitorear la ictericia neonatal de forma no invasiva.</p>
-          <p>En instrumentación armamos un sistema portátil de EMG e IMU que transmite por MQTT y entrega su informe en formato DICOM sobre un servidor PACS Orthanc.</p>
         </div></div>
       </details>
       <details>
@@ -481,7 +513,13 @@
       </details>
       <details>
         <summary>Papers y pósteres</summary>
-        <p>Tengo dos borradores de artículo, uno sobre la interfaz cerebro computadora con FlyVis y otro sobre PSEN1 en <i>Turritopsis</i>, y pósteres de cinco proyectos: TD1, los dosificadores, las nanopartículas, el BCI y Coach Engine. Siguen en revisión con mis equipos. Los subo a esta carpeta cuando estén terminados.</p>
+        <p>Dos borradores de artículo, los dos en formato de dos columnas y con la declaración de uso de IA que pide el curso:</p>
+        <ul class="lista">
+          <li><b>Interfaz cerebro computadora con FlyVis.</b> Cinco páginas. El árbitro que mezcla la orden del cerebro con el riesgo visual que calcula un modelo de la visión de la mosca. Resultados de simulación, incluidos los que salieron en contra: FlyVis no supera al flujo óptico con poco contraste. De Proyecto de Investigación.</li>
+          <li><b>PSEN1 en <i>Turritopsis dohrnii</i>.</b> Cuatro páginas. Las dos copias del gen, cuánto divergen y el par de plásmidos propuestos. Dice con todas sus letras que la función no se midió. De Fundamentos de Bioinformática.</li>
+        </ul>
+        <p>Y cinco pósteres A0, uno por proyecto: el tensiómetro TD1, el dosificador de pastillas, las nanopartículas de plata, el BCI y Coach Engine.</p>
+        <p class="nota">Los artículos y los pósteres son trabajo de equipo. No los publico aquí hasta tener por escrito el visto bueno de cada persona que firma. Si te interesa leer alguno, escríbeme y te lo mando.</p>
       </details>
       <details>
         <summary>Lo que viene</summary>
