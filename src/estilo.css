@@ -310,3 +310,14 @@ main, footer { overflow-x: clip; }
 .figuras img { width: 100%; height: auto; max-height: 56vh; object-fit: contain; display: block; background: #fff; padding: 1rem; border-radius: 1.4rem; box-shadow: .4rem .5rem 0 rgba(0, 0, 0, .28); }
 .figuras figcaption { position: static; transform: rotate(-1.5deg); display: inline-block; margin-top: .7rem; max-width: 100%; }
 @media (max-width: 860px) { .figuras img { padding: .6rem; } }
+
+
+/* descargas: papers y posteres en PDF */
+.bajas { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.1rem 0 .4rem; }
+.baja { display: inline-block; padding: .55rem 1.15rem .5rem; border-radius: 2rem; background: var(--tinta); color: var(--fondo); text-decoration: none; font: 600 .82rem var(--mono); letter-spacing: .01em; box-shadow: .25rem .3rem 0 rgba(0, 0, 0, .3); }
+.baja:hover, .baja:focus-visible { background: var(--marca); color: var(--tinta); }
+.papeles { display: grid; gap: 1rem; margin: 1rem 0 1.4rem; padding: 0; list-style: none; }
+.papeles li { display: grid; gap: .3rem; justify-items: start; padding: 1rem 1.2rem; border-radius: 1.2rem; background: rgba(0, 0, 0, .06); }
+.papeles b { font-size: .98rem; }
+.papeles .de { font-size: .8rem; opacity: .78; }
+.papeles a { font-size: .82rem; font-family: var(--mono); }
