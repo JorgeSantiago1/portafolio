@@ -328,17 +328,12 @@
       <p class="equipo">Equipo: A. F. Chamorro Bernal, A. P. Cleonares Pachas, J. S. Malpartida Márquez, G. A. Paucar León y L. M. Ronceros Avalos.</p>
     </section>
     <section class="galeria tema-td1" data-forma="carcasa">
-      <div class="cuento">
-        <div class="texto">
-          <p>La señal del sensor llega con un nivel continuo alto. Un capacitor deja pasar solo la parte que cambia y un divisor de tensión la centra en 1,65 V, para que el conversor la lea sin cortar los valores negativos.</p>
-          <p>El mismo circuito se repite para cada pierna.</p>
-        </div>
-        <figure><img src="fig/pds-esquema.jpg" alt="Esquema paso a paso desde el sensor EMG hasta el conversor analógico digital" loading="lazy"><figcaption>Del sensor al conversor, paso a paso</figcaption></figure>
+      <div class="texto">
+        <p>La señal del sensor llega con un nivel continuo alto. Un capacitor deja pasar solo la parte que cambia y un divisor de tensión la centra en 1,65 V, para que el conversor la lea sin cortar los valores negativos. El mismo circuito se repite para cada pierna.</p>
+        <p>Con datos reales vimos que el enlace da unas 19 muestras por segundo. Eso solo permite estudiar la envolvente, así que el espectro de la señal EMG completa queda desactivado en vez de inventarlo.</p>
       </div>
-      <div class="cuento inv">
-        <div class="texto">
-          <p>Con datos reales vimos que el enlace da unos 19 muestras por segundo. Eso solo permite estudiar la envolvente, así que el espectro de la señal EMG completa queda desactivado en vez de inventarlo.</p>
-        </div>
+      <div class="figuras">
+        <figure><img src="fig/pds-esquema.jpg" alt="Esquema paso a paso desde el sensor EMG hasta el conversor analógico digital" loading="lazy"><figcaption>Del sensor al conversor, paso a paso</figcaption></figure>
         <figure><img src="fig/pds-envolvente.jpg" alt="Espectro de la envolvente medida en vivo, con aviso de que no es EMG cruda" loading="lazy"><figcaption>Espectro de la envolvente medida en vivo</figcaption></figure>
       </div>
     </section>

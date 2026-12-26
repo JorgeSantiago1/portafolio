@@ -321,3 +321,17 @@ main, footer { overflow-x: clip; }
 .papeles b { font-size: .98rem; }
 .papeles .de { font-size: .8rem; opacity: .78; }
 .papeles a { font-size: .82rem; font-family: var(--mono); }
+
+
+/* en pantallas estrechas el menu no desaparece: pasa a una tira deslizable bajo el nombre */
+@media (max-width: 1280px) {
+  header { flex-wrap: wrap; row-gap: .45rem; gap: .6rem; padding-block: .6rem .5rem; }
+  nav { display: flex; order: 3; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; gap: .3rem; padding-bottom: .1rem; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { font-size: .72rem; padding: .3em .6em .18em; }
+  #pausa { font-size: .72rem; }
+}
+@media (max-width: 860px) {
+  nav { display: flex; }
+  nav a { font-size: .68rem; letter-spacing: .04em; }
+}
